@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { rect } from "../domain/gridShapeMath";
+import { canonicalKey, rect } from "../domain/gridShapeMath";
 import type { GridCell, MissionContent } from "../domain/types";
 import { MISSIONS } from "./missions";
 import { validateMissions } from "./validateContent";
@@ -141,5 +141,20 @@ describe("validateMissions", () => {
     broken[0].title = "직사각형 TODO";
     const errors = validateMissions(broken);
     expect(errors.join("\n")).toMatch(/임시|TODO/i);
+  });
+
+  it("예시 도형이 미션 조건을 만족하지 못하면 실패한다", () => {
+    const broken = cloneMissions();
+    const wrongCells = rect(2, 2);
+    broken[4].examples = [
+      { id: "bad-example", cells: [...wrongCells] },
+      ...broken[4].examples.slice(1),
+    ];
+    broken[4].acceptedExampleIds = [
+      canonicalKey(wrongCells),
+      ...broken[4].acceptedExampleIds.slice(1),
+    ];
+    const errors = validateMissions(broken);
+    expect(errors.join("\n")).toMatch(/조건/);
   });
 });

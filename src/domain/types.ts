@@ -118,3 +118,17 @@ export interface MissionContent extends ShapeMission {
   readonly designSlots: readonly DesignSlotSpec[];
   readonly examples: readonly GridShape[];
 }
+
+// --- 단계 응답과 판단 ---
+
+export type StepResponse =
+  | { readonly kind: "predict"; readonly choiceId: string }
+  | { readonly kind: "build"; readonly panels: Readonly<Record<string, readonly GridCell[]>> }
+  | { readonly kind: "trace"; readonly panels: Readonly<Record<string, number>> }
+  | { readonly kind: "compare"; readonly choiceId: string }
+  | { readonly kind: "design"; readonly slots: Readonly<Record<string, readonly GridCell[]>> };
+
+export interface StepJudgment {
+  readonly accepted: boolean;
+  readonly evidenceKeys: readonly string[];
+}

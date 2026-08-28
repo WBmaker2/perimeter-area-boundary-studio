@@ -1,5 +1,5 @@
-import type { GridCell, MissionContent, MissionId, SessionStep } from "../domain/types";
-import { canonicalKey, getMetrics } from "../domain/gridShapeMath";
+import type { GridCell, MissionContent, MissionId, SessionStep, ShapeMetrics } from "../domain/types";
+import { canonicalKey, evaluateConstraint, getMetrics } from "../domain/gridShapeMath";
 
 // 잘못된 콘텐츠는 개발·빌드 시 예외로 중단시키기 위한 검수기다.
 // 학생 화면에서 임의로 추측해 복구하지 않는다.
@@ -190,6 +190,25 @@ function validateMission(mission: MissionContent): string[] {
       errors.push(`${id}: acceptedExampleIds가 예시 canonical key와 일치하지 않습니다: ${acceptedId}`);
     }
   });
+
+  // 예시 도형(최소 복수 해법)이 미션 조건을 실제로 만족하는지 순수 함수로 검사한다.
+  if (mission.constraints.length > 0) {
+    const pairUp = mission.examples.length === mission.designSlots.length;
+    const emptyMetrics: ShapeMetrics = { area: 0, perimeter: 0, connected: false, holeFree: false };
+    const others = new Map<string, ShapeMetrics>(
+      mission.designSlots.map((slot, slotIndex) => [
+        slot.slotId,
+        pairUp ? getMetrics(mission.examples[slotIndex].cells) : emptyMetrics,
+      ]),
+    );
+    mission.examples.forEach((example, index) => {
+      const constraint = mission.constraints[index % mission.constraints.length];
+      const evaluation = evaluateConstraint(example.cells, constraint, { others });
+      if (!evaluation.accepted) {
+        errors.push(`${id}: 예시 도형 ${example.id}이(가) 미션 조건을 만족하지 못합니다.`);
+      }
+    });
+  }
 
   return errors;
 }

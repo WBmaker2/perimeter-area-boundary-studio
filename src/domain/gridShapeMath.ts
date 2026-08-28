@@ -1,4 +1,14 @@
-import type { GridCell, ShapeMetrics } from "./types";
+import type {
+  CompareRelation,
+  GridCell,
+  MissionContent,
+  ShapeConstraint,
+  ShapeEvaluation,
+  ShapeMetrics,
+  SessionStep,
+  StepJudgment,
+  StepResponse,
+} from "./types";
 
 // 6×6 격자: column과 row는 0부터 5까지다.
 const GRID_MAX = 5;
@@ -174,4 +184,172 @@ export function canonicalKey(cells: readonly GridCell[]): string {
 export function shapesEquivalent(a: readonly GridCell[], b: readonly GridCell[]): boolean {
   const key = canonicalKey(a);
   return key !== "" && key === canonicalKey(b);
+}
+
+// --- 단일 판정 경계: 이 파일 아래의 함수만 정오·충족·판단 보류를 계산한다. ---
+
+export interface ConstraintContext {
+  /** distinctFromShapeId가 참조하는 다른 슬롯의 계산 결과. */
+  readonly others?: ReadonlyMap<string, ShapeMetrics>;
+}
+
+/** 하나의 조건에 대한 충족 여부를 계산한다. 실패 조건 키와 증거 키를 함께 돌려준다. */
+export function evaluateConstraint(
+  cells: readonly GridCell[],
+  constraint: ShapeConstraint,
+  context: ConstraintContext = {},
+): ShapeEvaluation {
+  const unique = dedupeCells(cells);
+  const metrics = getMetrics(cells);
+  const failedConstraintKeys: string[] = [];
+  const evidenceKeys: string[] = [];
+
+  if (unique.length !== cells.length) {
+    failedConstraintKeys.push("duplicate-cells");
+  } else {
+    evidenceKeys.push("cells-unique");
+  }
+  if (constraint.area !== undefined) {
+    if (metrics.area === constraint.area) evidenceKeys.push("area-ok");
+    else failedConstraintKeys.push("area");
+  }
+  if (constraint.perimeter !== undefined) {
+    if (metrics.perimeter === constraint.perimeter) evidenceKeys.push("perimeter-ok");
+    else failedConstraintKeys.push("perimeter");
+  }
+  if (constraint.requireConnected) {
+    if (metrics.connected) evidenceKeys.push("connected-ok");
+    else failedConstraintKeys.push("connected");
+  }
+  if (constraint.requireHoleFree) {
+    if (metrics.holeFree) evidenceKeys.push("hole-free-ok");
+    else failedConstraintKeys.push("holeFree");
+  }
+  if (constraint.distinctFromShapeId !== undefined) {
+    const reference = context.others?.get(constraint.distinctFromShapeId);
+    if (!reference) {
+      failedConstraintKeys.push("distinctFrom:missing");
+    } else if (reference.perimeter !== metrics.perimeter) {
+      evidenceKeys.push("distinct-ok");
+    } else {
+      failedConstraintKeys.push("distinctFrom");
+    }
+  }
+  if (
+    constraint.objective === "maximize-area" &&
+    constraint.optimalArea !== undefined &&
+    failedConstraintKeys.length === 0
+  ) {
+    if (metrics.area >= constraint.optimalArea) evidenceKeys.push("optimal-found");
+    else failedConstraintKeys.push("optimalArea");
+  }
+
+  return {
+    accepted: failedConstraintKeys.length === 0,
+    metrics,
+    failedConstraintKeys,
+    evidenceKeys,
+  };
+}
+
+function relationOf(a: ShapeMetrics, b: ShapeMetrics): CompareRelation {
+  if (a.area === b.area && a.perimeter === b.perimeter) return "same-area-same-perimeter";
+  if (a.area === b.area) return "same-area-different-perimeter";
+  if (a.perimeter === b.perimeter) return "different-area-same-perimeter";
+  return "different-area-different-perimeter";
+}
+
+export interface StepJudgeDeps {
+  /** TRACE·COMPARE 판정에 필요한 같은 미션의 BUILD 응답. */
+  readonly buildResponse?: StepResponse;
+}
+
+function buildPanelsOf(response: StepResponse | undefined): Readonly<Record<string, readonly GridCell[]>> | undefined {
+  return response && response.kind === "build" ? response.panels : undefined;
+}
+
+/** 미션 단계 응답 하나를 판정한다. 컴포넌트는 이 결과만 렌더링한다. */
+export function judgeStep(
+  mission: MissionContent,
+  stepKey: SessionStep,
+  response: StepResponse,
+  deps: StepJudgeDeps = {},
+): StepJudgment {
+  if (stepKey === "PREDICT") {
+    return { accepted: true, evidenceKeys: ["prediction-recorded"] };
+  }
+  if (stepKey === "BUILD") {
+    if (response.kind !== "build") return { accepted: false, evidenceKeys: ["response-kind-mismatch"] };
+    let accepted = true;
+    const evidenceKeys: string[] = [];
+    for (const panel of mission.panels) {
+      const built = response.panels[panel.panelKey] ?? [];
+      const starter = mission.starterShapes.find((shape) => shape.id === panel.shapeId);
+      const metrics = getMetrics(built);
+      const ok =
+        starter !== undefined &&
+        shapesEquivalent(built, starter.cells) &&
+        metrics.connected &&
+        metrics.holeFree;
+      evidenceKeys.push(ok ? `panel-${panel.panelKey}-shape-ok` : `panel-${panel.panelKey}-shape-differs`);
+      accepted = accepted && ok;
+    }
+    return { accepted, evidenceKeys };
+  }
+  if (stepKey === "TRACE") {
+    if (response.kind !== "trace") return { accepted: false, evidenceKeys: ["response-kind-mismatch"] };
+    const build = buildPanelsOf(deps.buildResponse);
+    let accepted = true;
+    const evidenceKeys: string[] = [];
+    for (const panel of mission.panels) {
+      const built = build?.[panel.panelKey] ?? [];
+      const expected = calculatePerimeter(built);
+      const entered = response.panels[panel.panelKey];
+      const ok = built.length > 0 && typeof entered === "number" && Number.isInteger(entered) && entered === expected;
+      evidenceKeys.push(
+        ok ? `panel-${panel.panelKey}-perimeter-count-ok` : `panel-${panel.panelKey}-perimeter-count-mismatch`,
+      );
+      accepted = accepted && ok;
+    }
+    return { accepted, evidenceKeys };
+  }
+  if (stepKey === "COMPARE") {
+    if (response.kind !== "compare") return { accepted: false, evidenceKeys: ["response-kind-mismatch"] };
+    const build = buildPanelsOf(deps.buildResponse);
+    const relation = relationOf(getMetrics(build?.A ?? []), getMetrics(build?.B ?? []));
+    const compareStep = mission.steps.find((step) => step.step === "COMPARE");
+    const choice = compareStep?.compareChoices?.find((candidate) => candidate.id === response.choiceId);
+    const ok = choice !== undefined && choice.relation === relation;
+    return {
+      accepted: ok,
+      evidenceKeys: [
+        `compare-${relation}`,
+        ok ? "relation-ok" : "relation-mismatch",
+      ],
+    };
+  }
+  if (stepKey === "DESIGN" || stepKey === "REVISE") {
+    if (response.kind !== "design") return { accepted: false, evidenceKeys: ["response-kind-mismatch"] };
+    const slotMetrics = new Map(
+      mission.designSlots.map((slot) => [slot.slotId, getMetrics(response.slots[slot.slotId] ?? [])] as const),
+    );
+    let accepted = true;
+    const evidenceKeys: string[] = [];
+    mission.designSlots.forEach((slot, index) => {
+      const constraint = mission.constraints[index];
+      if (!constraint) {
+        accepted = false;
+        evidenceKeys.push(`${slot.slotId}:missing-constraint`);
+        return;
+      }
+      const evaluation = evaluateConstraint(response.slots[slot.slotId] ?? [], constraint, {
+        others: slotMetrics,
+      });
+      for (const key of evaluation.evidenceKeys) evidenceKeys.push(`${slot.slotId}:${key}`);
+      for (const key of evaluation.failedConstraintKeys) evidenceKeys.push(`${slot.slotId}:failed-${key}`);
+      accepted = accepted && evaluation.accepted;
+    });
+    return { accepted, evidenceKeys };
+  }
+  return { accepted: false, evidenceKeys: ["unknown-step"] };
 }
