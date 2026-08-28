@@ -1,0 +1,28 @@
+:root {
+  --color-paper: #fbf9f4;
+  --color-surface: #ffffff;
+  --color-ink: #1f2933;
+  --color-ink-soft: #374151;
+  --color-line: #cbd5e1;
+  --color-line-strong: #64748b;
+  --color-accent: #1d4ed8;
+  --color-accent-soft: #dbeafe;
+  --color-accent-2: #b45309;
+  --color-accent-2-soft: #fef3c7;
+  --color-ok: #15803d;
+  --color-ok-soft: #dcfce7;
+  --color-warn: #b91c1c;
+  --color-warn-soft: #fee2e2;
+  --color-focus: #1d4ed8;
+
+  --font-body: 16px;
+  --line-height: 1.6;
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 12px;
+  --space-4: 16px;
+  --space-6: 24px;
+  --space-8: 32px;
+  --radius: 10px;
+  --touch-target: 44px;
+}
