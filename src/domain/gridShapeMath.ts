@@ -252,7 +252,8 @@ export function evaluateConstraint(
   };
 }
 
-function relationOf(a: ShapeMetrics, b: ShapeMetrics): CompareRelation {
+/** 두 도형의 넓이·둘레 관계를 계산한다. */
+export function compareRelation(a: ShapeMetrics, b: ShapeMetrics): CompareRelation {
   if (a.area === b.area && a.perimeter === b.perimeter) return "same-area-same-perimeter";
   if (a.area === b.area) return "same-area-different-perimeter";
   if (a.perimeter === b.perimeter) return "different-area-same-perimeter";
@@ -316,7 +317,7 @@ export function judgeStep(
   if (stepKey === "COMPARE") {
     if (response.kind !== "compare") return { accepted: false, evidenceKeys: ["response-kind-mismatch"] };
     const build = buildPanelsOf(deps.buildResponse);
-    const relation = relationOf(getMetrics(build?.A ?? []), getMetrics(build?.B ?? []));
+    const relation = compareRelation(getMetrics(build?.A ?? []), getMetrics(build?.B ?? []));
     const compareStep = mission.steps.find((step) => step.step === "COMPARE");
     const choice = compareStep?.compareChoices?.find((candidate) => candidate.id === response.choiceId);
     const ok = choice !== undefined && choice.relation === relation;
