@@ -378,3 +378,15 @@ html.a11y-calm-motion *::after {
   gap: var(--space-2);
   margin-top: var(--space-6);
 }
+
+/* --- 입구 히어로 이미지 --- */
+
+.entrance__hero {
+  display: block;
+  width: 100%;
+  max-width: 720px;
+  height: auto;
+  margin: var(--space-4) auto 0;
+  border: 2px solid var(--color-line);
+  border-radius: var(--radius);
+}

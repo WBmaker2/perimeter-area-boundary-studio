@@ -1,0 +1,53 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 675" role="img" aria-label="밝은 색 격자 위에 놓인 점무늬 정사각형과 굵은 경계선 일러스트">
+  <defs>
+    <pattern id="grid" width="45" height="45" patternUnits="userSpaceOnUse">
+      <path d="M45 0H0V45" fill="none" stroke="#dbe6f7" stroke-width="2"/>
+    </pattern>
+    <pattern id="dots-blue" width="16" height="16" patternUnits="userSpaceOnUse">
+      <circle cx="8" cy="8" r="3.2" fill="#1d4ed8" opacity="0.55"/>
+    </pattern>
+    <pattern id="dots-amber" width="16" height="16" patternUnits="userSpaceOnUse">
+      <circle cx="8" cy="8" r="3.2" fill="#b45309" opacity="0.5"/>
+    </pattern>
+    <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#fdfcf8"/>
+      <stop offset="1" stop-color="#f4f1e8"/>
+    </linearGradient>
+  </defs>
+
+  <rect width="1200" height="675" fill="url(#sky)"/>
+  <rect x="60" y="60" width="1080" height="555" fill="url(#grid)" stroke="#c7d6f0" stroke-width="3" rx="18"/>
+
+  <!-- 점무늬로 채운 도형들: 넓이 느낌 -->
+  <g>
+    <rect x="150" y="390" width="180" height="135" fill="url(#dots-blue)" stroke="#1d4ed8" stroke-width="4" rx="6"/>
+    <rect x="330" y="390" width="180" height="135" fill="url(#dots-blue)" stroke="#1d4ed8" stroke-width="4" rx="6"/>
+    <rect x="150" y="255" width="180" height="135" fill="url(#dots-blue)" stroke="#1d4ed8" stroke-width="4" rx="6"/>
+    <rect x="150" y="120" width="135" height="135" fill="url(#dots-amber)" stroke="#b45309" stroke-width="4" rx="6"/>
+    <rect x="285" y="120" width="135" height="135" fill="url(#dots-amber)" stroke="#b45309" stroke-width="4" rx="6"/>
+  </g>
+
+  <!-- 굵은 이중 경계선: 둘레 느낌 -->
+  <path d="M735 120 H1005 V465 H600 V255 H735 Z"
+        fill="none" stroke="#1f2933" stroke-width="18" stroke-linejoin="round"/>
+  <path d="M735 120 H1005 V465 H600 V255 H735 Z"
+        fill="none" stroke="#fbf9f4" stroke-width="6" stroke-linejoin="round"/>
+  <path d="M735 120 H1005 V465 H600 V255 H735 Z"
+        fill="#dbeafe" opacity="0.5" stroke="none"/>
+
+  <!-- 모서리 표시 -->
+  <g fill="#1d4ed8">
+    <circle cx="735" cy="120" r="12"/>
+    <circle cx="1005" cy="120" r="12"/>
+    <circle cx="1005" cy="465" r="12"/>
+    <circle cx="600" cy="465" r="12"/>
+    <circle cx="600" cy="255" r="12"/>
+    <circle cx="735" cy="255" r="12"/>
+  </g>
+
+  <!-- 자와 삼각형: 설계소 소품 -->
+  <g transform="translate(880 520) rotate(-12)">
+    <rect x="0" y="0" width="230" height="34" fill="#fef3c7" stroke="#b45309" stroke-width="4" rx="8"/>
+  </g>
+  <path d="M120 560 L215 505 L215 560 Z" fill="#93c5fd" stroke="#1d4ed8" stroke-width="4" stroke-linejoin="round"/>
+</svg>

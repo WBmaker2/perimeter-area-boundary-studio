@@ -1,6 +1,7 @@
 import type { RefObject } from "react";
 import { MISSIONS } from "../../content/missions";
 import { ActionButton } from "../../components/ActionButton";
+import heroImage from "../../assets/generated/bright-grid-design-studio.webp";
 
 interface EntranceScreenProps {
   readonly onStart: () => void;
@@ -17,6 +18,14 @@ export function EntranceScreen({ onStart, mainHeadingRef }: EntranceScreenProps)
         채운 칸을 세어 <strong>넓이</strong>를 구하고, 바깥 변을 따라가 <strong>둘레</strong>를
         구해요. 같은 넓이에서 둘레가, 같은 둘레에서 넓이가 어떻게 달라지는지 직접 설계해 봐요.
       </p>
+      <img
+        src={heroImage}
+        alt=""
+        aria-hidden="true"
+        className="entrance__hero"
+        width="1200"
+        height="675"
+      />
 
       <section aria-labelledby="entrance-goals" className="entrance__block">
         <h2 id="entrance-goals">오늘의 목표</h2>
