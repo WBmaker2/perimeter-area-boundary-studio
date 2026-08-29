@@ -260,6 +260,20 @@ export function compareRelation(a: ShapeMetrics, b: ShapeMetrics): CompareRelati
   return "different-area-different-perimeter";
 }
 
+/** 학생이 고른 근거 중 옳은 것과 다시 생각할 것을 나눈다. 컴포넌트는 soundIds를 직접 읽지 않는다. */
+export function judgeEvidence(
+  mission: MissionContent,
+  stepKey: SessionStep,
+  chosenIds: readonly string[],
+): { readonly soundIds: readonly string[]; readonly unsoundIds: readonly string[] } {
+  const spec = mission.steps.find((step) => step.step === stepKey)?.evidence;
+  const sound = spec?.soundIds ?? [];
+  return {
+    soundIds: chosenIds.filter((id) => sound.includes(id)),
+    unsoundIds: chosenIds.filter((id) => !sound.includes(id)),
+  };
+}
+
 export interface StepJudgeDeps {
   /** TRACE·COMPARE 판정에 필요한 같은 미션의 BUILD 응답. */
   readonly buildResponse?: StepResponse;
