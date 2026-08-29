@@ -1,4 +1,4 @@
-import { expect, test, type Page, type Locator } from "@playwright/test";
+import { expect, test, type Page } from "@playwright/test";
 import { getMissionByIndex } from "../src/content/missions";
 import { calculatePerimeter, compareRelation, getMetrics } from "../src/domain/gridShapeMath";
 import type { GridCell } from "../src/domain/types";
@@ -34,10 +34,6 @@ const RELATION_LABELS: Record<string, string> = {
   "different-area-same-perimeter": "넓이는 다르고 둘레는 같아요",
   "different-area-different-perimeter": "넓이도 둘레도 달라요",
 };
-
-async function expectEnabled(page: Page, locator: Locator) {
-  await expect(locator).toBeEnabled();
-}
 
 async function runMission(page: Page, missionIndex: number) {
   const mission = getMissionByIndex(missionIndex);
@@ -105,7 +101,7 @@ test("여섯 미션을 처음부터 끝까지 완주하고 설계 기록에 도�
     await runMission(page, missionIndex);
   }
   await expect(page.getByRole("heading", { level: 1, name: "설계 기록" })).toBeVisible();
-  await expectEnabled(page, page.getByRole("button", { name: "인쇄하기" }));
+  await expect(page.getByRole("button", { name: "인쇄하기" })).toBeEnabled();
   await expect(page.getByText(/점수나 순위는 없어요/)).toBeVisible();
 
   // 인쇄 버튼이 대화상자를 열지 않고 print를 호출하는지 확인은 생략하고, 다시 하기 확인만 본다.

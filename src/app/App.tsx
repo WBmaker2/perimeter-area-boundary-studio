@@ -40,6 +40,7 @@ class ErrorBoundary extends Component<{ children: ReactNode }, { hasError: boole
 }
 
 interface AppShellProps {
+  /** 테스트에서 특정 단계부터 렌더링하기 위해 쓴다. */
   readonly initialSessionState?: SessionState;
 }
 
@@ -135,7 +136,7 @@ function AppShell({ initialSessionState }: AppShellProps) {
   );
 }
 
-export default function App({ initialSessionState }: AppShellProps = {}) {
+export default function App({ initialSessionState }: AppShellProps) {
   return (
     <ErrorBoundary>
       <AppShell initialSessionState={initialSessionState} />
