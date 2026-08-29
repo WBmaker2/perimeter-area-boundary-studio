@@ -63,15 +63,26 @@ export function wrongResponse(missionIndex: number, stepKey: SessionStep): StepR
   return correct;
 }
 
-/** 현재 단계에 올바른 응답을 제출하고 다음 단계로 전진한다. */
+/** 현재 단계에 올바른 응답과 옳은 근거를 기록하고 다음 단계로 전진한다. */
 export function answerAndAdvance(state: SessionState): SessionState {
-  const stepKey = getStepFlow(state.missionIndex)[state.stepIndex];
-  const next = reducer(state, {
+  const missionIndex = state.missionIndex;
+  const mission = getMissionByIndex(missionIndex);
+  const stepKey = getStepFlow(missionIndex)[state.stepIndex];
+  let next = reducer(state, {
     type: "CHECK",
-    missionIndex: state.missionIndex,
+    missionIndex,
     stepKey,
-    response: correctResponse(state.missionIndex, stepKey),
+    response: correctResponse(missionIndex, stepKey),
   });
+  const evidence = mission.steps.find((step) => step.step === stepKey)?.evidence;
+  if (evidence) {
+    next = reducer(next, {
+      type: "RECORD_EVIDENCE",
+      missionIndex,
+      stepKey,
+      chosenIds: evidence.soundIds,
+    });
+  }
   return reducer(next, { type: "NEXT", missionIndex: next.missionIndex });
 }
 
