@@ -99,11 +99,13 @@ export function advanceTo(missionIndex: number, stepIndex: number): SessionState
   return state;
 }
 
-/** 여섯 미션을 모두 올바르게 완주한 상태. */
+/** 여섯 미션을 모두 올바르게 완주한 상태(REPORT 단계). */
 export function completedSessionState(): SessionState {
   let state = reducer(createInitialSessionState(), { type: "START" });
-  for (let count = 0; count < 6; count += 1) {
+  let guard = 0;
+  while (state.phase === "MISSION" && guard < 100) {
     state = answerAndAdvance(state);
+    guard += 1;
   }
   return state;
 }
