@@ -1,0 +1,41 @@
+/* 인쇄용 결과: A4 세로, 검정 텍스트, 흰 배경, 제어 요소 숨김. 이름·식별자·브라우저 정보는 애초에 넣지 않는다. */
+@media print {
+  @page {
+    size: A4 portrait;
+    margin: 14mm;
+  }
+
+  .app-header,
+  .app-footer,
+  .no-print {
+    display: none !important;
+  }
+
+  html,
+  body {
+    background: #ffffff !important;
+    color: #000000 !important;
+  }
+
+  .report,
+  .report * {
+    color: #000000 !important;
+    background: #ffffff !important;
+    border-color: #000000 !important;
+    box-shadow: none !important;
+  }
+
+  .report-section {
+    break-inside: avoid;
+    page-break-inside: avoid;
+  }
+
+  .cell {
+    border: 1px solid #000000 !important;
+  }
+
+  .cell--filled,
+  .cell--selected {
+    background: #dddddd !important;
+  }
+}

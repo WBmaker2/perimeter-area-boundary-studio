@@ -315,3 +315,66 @@ html.a11y-calm-motion *::after {
   animation: none !important;
   transition: none !important;
 }
+
+/* --- 설계 기록(보고서) --- */
+
+.report p {
+  max-width: 72ch;
+}
+
+.report-section {
+  margin-top: var(--space-6);
+  padding-top: var(--space-3);
+  border-top: 2px solid var(--color-line);
+}
+
+.report-table {
+  width: 100%;
+  border-collapse: collapse;
+  margin-top: var(--space-2);
+}
+
+.report-table th,
+.report-table td {
+  border: 1px solid var(--color-line-strong);
+  padding: var(--space-2);
+  text-align: left;
+  vertical-align: top;
+}
+
+.report-table thead th {
+  background: var(--color-accent-soft);
+}
+
+.report-table ul {
+  margin: 0;
+  padding-left: 1.1em;
+}
+
+.report__sound {
+  font-style: normal;
+  color: var(--color-ok);
+  font-weight: 700;
+}
+
+.report__unsound {
+  font-style: normal;
+  color: var(--color-accent-2);
+}
+
+.report-shapes {
+  margin-top: var(--space-2);
+}
+
+.report-shapes p {
+  margin: var(--space-1) 0;
+  font-size: 0.95em;
+  color: var(--color-ink-soft);
+}
+
+.report__actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+  margin-top: var(--space-6);
+}

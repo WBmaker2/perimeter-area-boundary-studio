@@ -103,7 +103,13 @@ function AppShell({ initialSessionState }: AppShellProps) {
             <MissionScreen state={state} dispatch={dispatch} mainHeadingRef={mainHeadingRef} />
           </>
         ) : null}
-        {state.phase === "REPORT" ? <LearningReport mainHeadingRef={mainHeadingRef} /> : null}
+        {state.phase === "REPORT" ? (
+          <LearningReport
+            state={state}
+            mainHeadingRef={mainHeadingRef}
+            onRestart={() => dispatch({ type: "RESTART_REQUEST" })}
+          />
+        ) : null}
       </main>
 
       <footer className="app-footer">
