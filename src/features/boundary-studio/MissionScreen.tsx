@@ -12,9 +12,9 @@ import { judgeEvidence } from "../../domain/gridShapeMath";
 import {
   getCurrentStep,
   getMissionOf,
-  getStepFlow,
   getStepProgress,
   maxAttemptsFor,
+  MISSION_COUNT,
   type SessionAction,
   type SessionState,
   type StepProgress,
@@ -38,12 +38,11 @@ export function MissionScreen({ state, dispatch, mainHeadingRef }: MissionScreen
   const stepKey = getCurrentStep(state);
   const progress = getStepProgress(state, state.missionIndex, stepKey) ?? null;
   const stepSpec = mission.steps.find((step) => step.step === stepKey);
-  const flow = getStepFlow(state.missionIndex);
 
   return (
     <section aria-labelledby="mission-heading" className="mission">
       <p className="mission__kicker">
-        미션 {state.missionIndex + 1}/{flow.length > 0 ? flow.length : ""} · {STEP_LABELS[stepKey]}
+        미션 {state.missionIndex + 1}/{MISSION_COUNT} · {STEP_LABELS[stepKey]}
       </p>
       <h1 id="mission-heading" ref={mainHeadingRef} tabIndex={-1}>
         {mission.title}
