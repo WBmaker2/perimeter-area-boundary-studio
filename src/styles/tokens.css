@@ -1,19 +1,23 @@
 :root {
-  --color-paper: #fbf9f4;
-  --color-surface: #ffffff;
-  --color-ink: #1f2933;
-  --color-ink-soft: #374151;
-  --color-line: #cbd5e1;
-  --color-line-strong: #64748b;
-  --color-accent: #1d4ed8;
-  --color-accent-soft: #dbeafe;
-  --color-accent-2: #b45309;
-  --color-accent-2-soft: #fef3c7;
-  --color-ok: #15803d;
-  --color-ok-soft: #dcfce7;
-  --color-warn: #b91c1c;
-  --color-warn-soft: #fee2e2;
-  --color-focus: #1d4ed8;
+  --color-paper: #f7f4ec;
+  --color-surface: #fffefa;
+  --color-surface-raised: #ffffff;
+  --color-ink: #172033;
+  --color-ink-soft: #526078;
+  --color-line: #d6dce8;
+  --color-line-strong: #75829b;
+  --color-accent: #2457d6;
+  --color-accent-strong: #173b9a;
+  --color-accent-soft: #e7eeff;
+  --color-signal: #c4601a;
+  --color-signal-soft: #fff0df;
+  --color-ok: #16704a;
+  --color-ok-soft: #e5f5ec;
+  --color-warn: #a73535;
+  --color-warn-soft: #fbe9e7;
+  --color-focus: #173b9a;
+  --color-grid-fill: #dce8ff;
+  --color-grid-boundary: #c4601a;
 
   --font-body: 16px;
   --line-height: 1.6;
@@ -21,8 +25,15 @@
   --space-2: 8px;
   --space-3: 12px;
   --space-4: 16px;
+  --space-5: 20px;
   --space-6: 24px;
   --space-8: 32px;
-  --radius: 10px;
+  --space-10: 40px;
+  --space-12: 48px;
+  --radius-sm: 8px;
+  --radius: 14px;
+  --radius-lg: 22px;
+  --shadow-soft: 0 12px 32px rgb(23 32 51 / 0.08);
+  --shadow-lifted: 0 18px 44px rgb(23 32 51 / 0.12);
   --touch-target: 44px;
 }

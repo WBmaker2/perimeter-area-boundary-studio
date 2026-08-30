@@ -1,0 +1,234 @@
+/* 입구 화면: 학습 진입 동선과 미션 안내를 위한 도면형 레이아웃. */
+
+.entrance {
+  display: grid;
+  grid-template-columns: minmax(0, 0.92fr) minmax(360px, 1.08fr);
+  gap: var(--space-10) clamp(28px, 6vw, 80px);
+  align-items: start;
+  padding: var(--space-8) 0 var(--space-10);
+}
+
+.entrance__hero-copy {
+  align-self: center;
+}
+
+.entrance__eyebrow {
+  margin: 0 0 var(--space-3);
+  color: var(--color-signal);
+  font-size: 0.82rem;
+  font-weight: 800;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+
+.entrance__lead {
+  max-width: 52ch;
+  margin-bottom: var(--space-5);
+  color: var(--color-ink-soft);
+  font-size: clamp(1.05rem, 2vw, 1.2rem);
+}
+
+.entrance__desktop-break {
+  display: block;
+}
+
+.entrance__quick-facts {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: var(--space-2);
+  margin: var(--space-5) 0;
+}
+
+.entrance__quick-facts div {
+  min-width: 0;
+  padding: var(--space-3);
+  border: 1px solid var(--color-line);
+  border-top: 3px solid var(--color-accent);
+  background: var(--color-surface-raised);
+}
+
+.entrance__quick-facts strong,
+.entrance__quick-facts span {
+  display: block;
+}
+
+.entrance__quick-facts strong {
+  color: var(--color-accent-strong);
+  font-size: 1.12rem;
+}
+
+.entrance__quick-facts span {
+  color: var(--color-ink-soft);
+  font-size: 0.78rem;
+  line-height: 1.4;
+}
+
+.entrance__start {
+  min-width: 200px;
+  margin-top: var(--space-2);
+  font-size: 1.05rem;
+}
+
+.entrance__visual {
+  overflow: hidden;
+  border: 1px solid var(--color-line-strong);
+  border-radius: var(--radius-lg);
+  background: var(--color-surface-raised);
+  box-shadow: var(--shadow-lifted);
+}
+
+.entrance__visual-bar {
+  display: flex;
+  justify-content: space-between;
+  gap: var(--space-3);
+  padding: var(--space-3) var(--space-4);
+  background: var(--color-accent-strong);
+  color: var(--color-surface-raised);
+  font-size: 0.78rem;
+  font-weight: 800;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.entrance__hero {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 16 / 9;
+  object-fit: cover;
+}
+
+.entrance__visual-caption {
+  margin: 0;
+  padding: var(--space-3) var(--space-4) var(--space-4);
+  color: var(--color-ink-soft);
+  font-size: 0.92rem;
+}
+
+.entrance__below {
+  grid-column: 1 / -1;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.25fr) minmax(240px, 0.8fr);
+  gap: var(--space-4);
+  padding-top: var(--space-2);
+}
+
+.entrance__block {
+  margin: 0;
+  padding: var(--space-5);
+  border: 1px solid var(--color-line);
+  border-radius: var(--radius);
+  background: var(--color-surface);
+}
+
+.entrance__block h2 {
+  margin-bottom: var(--space-4);
+  font-size: 1.15rem;
+}
+
+.entrance__block ul,
+.entrance__missions {
+  margin: 0;
+  padding-left: 1.2em;
+}
+
+.entrance__block li + li {
+  margin-top: var(--space-2);
+}
+
+.entrance__missions li {
+  color: var(--color-ink-soft);
+}
+
+.entrance__missions strong {
+  color: var(--color-ink);
+}
+
+.entrance__info {
+  margin: 0;
+}
+
+.entrance__info div {
+  display: grid;
+  grid-template-columns: 5.2em minmax(0, 1fr);
+  gap: var(--space-2);
+  padding: var(--space-2) 0;
+  border-bottom: 1px dashed var(--color-line);
+}
+
+.entrance__info div:last-child {
+  border-bottom: 0;
+}
+
+.entrance__info dt {
+  font-weight: 800;
+}
+
+.entrance__info dd {
+  margin: 0;
+  color: var(--color-ink-soft);
+}
+
+@media (max-width: 900px) {
+  .entrance {
+    grid-template-columns: minmax(0, 1fr) minmax(300px, 0.9fr);
+    gap: var(--space-8) var(--space-5);
+  }
+
+  .entrance__below {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .entrance__info-block {
+    grid-column: 1 / -1;
+  }
+}
+
+@media (max-width: 700px) {
+  .entrance__desktop-break {
+    display: inline;
+  }
+
+  .entrance {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-6);
+    padding-top: var(--space-4);
+  }
+
+  .entrance__hero-copy,
+  .entrance__visual,
+  .entrance__below {
+    width: 100%;
+  }
+
+  .entrance__below {
+    display: grid;
+    grid-template-columns: 1fr;
+    padding-top: 0;
+  }
+
+  .entrance__info-block {
+    grid-column: auto;
+  }
+}
+
+@media (max-width: 430px) {
+  h1 {
+    font-size: 2.25rem;
+  }
+
+  .entrance__quick-facts {
+    grid-template-columns: 1fr;
+  }
+
+  .entrance__quick-facts div {
+    display: flex;
+    align-items: baseline;
+    gap: var(--space-2);
+  }
+
+  .entrance__start {
+    width: 100%;
+  }
+}

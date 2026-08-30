@@ -16,7 +16,10 @@ interface FillAreaProps {
 export function FillArea({ label, instruction, cells, onToggleCell, locked }: FillAreaProps) {
   return (
     <section className="workbench-area" aria-label={label}>
-      <h4 className="workbench-area__title">{label}</h4>
+      <div className="workbench-area__header">
+        <h4 className="workbench-area__title">{label}</h4>
+        <span className="workbench-area__unit">단위 칸</span>
+      </div>
       <p className="workbench-area__instruction">{instruction}</p>
       {locked ? (
         <CellGrid label={`${label} 격자`} selected={cells} />
@@ -54,7 +57,10 @@ export function TraceArea({
 }: TraceAreaProps) {
   return (
     <section className="workbench-area" aria-label={label}>
-      <h4 className="workbench-area__title">{label}</h4>
+      <div className="workbench-area__header">
+        <h4 className="workbench-area__title">{label}</h4>
+        <span className="workbench-area__unit">바깥 변</span>
+      </div>
       <p className="workbench-area__instruction">{instruction}</p>
       <CellGrid
         label={`${label} 격자`}
@@ -69,10 +75,10 @@ export function TraceArea({
             : `${revealedEdges}번 변까지 보이는 중`}
         </p>
         <div className="trace-controls__buttons">
-          <button type="button" onClick={onRevealMore} disabled={revealedEdges >= edgeCount}>
+          <button className="tool-button" type="button" onClick={onRevealMore} disabled={revealedEdges >= edgeCount}>
             한 변씩 보기
           </button>
-          <button type="button" onClick={onRevealAll} disabled={revealedEdges >= edgeCount}>
+          <button className="tool-button" type="button" onClick={onRevealAll} disabled={revealedEdges >= edgeCount}>
             모두 보기
           </button>
         </div>

@@ -1,5 +1,6 @@
 import type { CompareChoiceSpec, GridCell } from "../../domain/types";
 import { compareRelation, getMetrics } from "../../domain/gridShapeMath";
+import { ActionButton } from "../../components/ActionButton";
 import { CellGrid } from "./CellGrid";
 
 interface ComparePanelProps {
@@ -36,28 +37,58 @@ export function ComparePanel({
   return (
     <div className="compare-panel">
       <p className="step-prompt">{prompt}</p>
-      <table className="compare-table">
-        <caption className="visually-hidden">두 도형 계산 비교</caption>
-        <thead>
-          <tr>
-            <th scope="col">계산</th>
-            <th scope="col">판넬 A</th>
-            <th scope="col">판넬 B</th>
-          </tr>
-        </thead>
-        <tbody>
-          <tr>
-            <th scope="row">넓이(채운 칸)</th>
-            <td>{metricsA.area}칸</td>
-            <td>{metricsB.area}칸</td>
-          </tr>
-          <tr>
-            <th scope="row">둘레(바깥 변)</th>
-            <td>{metricsA.perimeter}개</td>
-            <td>{metricsB.perimeter}개</td>
-          </tr>
-        </tbody>
-      </table>
+      <div className="compare-metrics" aria-label="두 도형 핵심 측정값">
+        <div className="compare-metric">
+          <h3>판넬 A</h3>
+          <dl>
+            <div>
+              <dt>넓이</dt>
+              <dd>{metricsA.area}칸</dd>
+            </div>
+            <div>
+              <dt>둘레</dt>
+              <dd>{metricsA.perimeter}개</dd>
+            </div>
+          </dl>
+        </div>
+        <div className="compare-metric">
+          <h3>판넬 B</h3>
+          <dl>
+            <div>
+              <dt>넓이</dt>
+              <dd>{metricsB.area}칸</dd>
+            </div>
+            <div>
+              <dt>둘레</dt>
+              <dd>{metricsB.perimeter}개</dd>
+            </div>
+          </dl>
+        </div>
+      </div>
+      <div className="compare-table-wrap">
+        <table className="compare-table">
+          <caption className="visually-hidden">두 도형 계산 비교</caption>
+          <thead>
+            <tr>
+              <th scope="col">계산</th>
+              <th scope="col">판넬 A</th>
+              <th scope="col">판넬 B</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <th scope="row">넓이(채운 칸)</th>
+              <td>{metricsA.area}칸</td>
+              <td>{metricsB.area}칸</td>
+            </tr>
+            <tr>
+              <th scope="row">둘레(바깥 변)</th>
+              <td>{metricsA.perimeter}개</td>
+              <td>{metricsB.perimeter}개</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
 
       <div className="compare-panel__grids">
         <CellGrid label="판넬 A 격자" selected={builtA} />
@@ -83,9 +114,9 @@ export function ComparePanel({
       </fieldset>
 
       <div className="compare-panel__actions">
-        <button type="button" disabled={value === null} onClick={onRecord}>
+        <ActionButton variant="primary" disabled={value === null} onClick={onRecord}>
           비교 확인
-        </button>
+        </ActionButton>
         {recorded ? (
           <p role="status">계산으로 본 두 도형의 관계: {relationLabel[relation]}</p>
         ) : null}

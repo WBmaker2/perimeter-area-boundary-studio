@@ -44,4 +44,13 @@ describe("앱 셸", () => {
     expect(screen.getByRole("button", { name: "업데이트 내역" })).toBeInTheDocument();
     expect(screen.getByRole("group", { name: "화면 도우미" })).toBeInTheDocument();
   });
+
+  it("본문 바로가기 링크가 실제 main 영역으로 연결된다", () => {
+    render(<App />);
+    expect(screen.getByRole("link", { name: "본문으로 건너뛰기" })).toHaveAttribute(
+      "href",
+      "#main-content",
+    );
+    expect(screen.getByRole("main")).toHaveAttribute("id", "main-content");
+  });
 });

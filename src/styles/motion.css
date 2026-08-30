@@ -2,13 +2,13 @@
 
 @keyframes gi-pulse {
   0% {
-    box-shadow: 0 0 0 0 rgb(29 78 216 / 0.45);
+    box-shadow: 0 0 0 0 rgb(36 87 214 / 0.45);
   }
   70% {
-    box-shadow: 0 0 0 12px rgb(29 78 216 / 0);
+    box-shadow: 0 0 0 12px rgb(36 87 214 / 0);
   }
   100% {
-    box-shadow: 0 0 0 0 rgb(29 78 216 / 0);
+    box-shadow: 0 0 0 0 rgb(36 87 214 / 0);
   }
 }
 
@@ -31,7 +31,7 @@
 
   .gi-pulse {
     animation: none;
-    outline: 3px solid var(--color-accent-2, #b45309);
+    outline: 3px solid var(--color-signal);
     outline-offset: 3px;
   }
 
@@ -43,7 +43,7 @@
 /* 시스템 설정과 별개로 학생이 효과 줄이기를 고른 경우에도 같은 대체를 적용한다. */
 html.a11y-calm-motion .gi-pulse {
   animation: none;
-  outline: 3px solid var(--color-accent-2, #b45309);
+  outline: 3px solid var(--color-signal);
   outline-offset: 3px;
 }
 

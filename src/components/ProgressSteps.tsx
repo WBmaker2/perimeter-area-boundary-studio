@@ -12,8 +12,15 @@ export function ProgressSteps({ missions, missionIndex, stepLabel }: ProgressSte
       </p>
       <ol className="progress-steps__list">
         {missions.map((title, index) => (
-          <li key={title} aria-current={index === missionIndex ? "step" : undefined}>
-            {index + 1}. {title}
+          <li
+            key={title}
+            aria-current={index === missionIndex ? "step" : undefined}
+            data-state={index < missionIndex ? "done" : index === missionIndex ? "current" : "upcoming"}
+          >
+            <span className="progress-steps__marker" aria-hidden="true">
+              {index + 1}
+            </span>
+            <span>{title}</span>
           </li>
         ))}
       </ol>

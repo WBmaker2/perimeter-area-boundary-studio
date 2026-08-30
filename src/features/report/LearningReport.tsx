@@ -32,6 +32,7 @@ export function LearningReport({ state, mainHeadingRef, onRestart }: LearningRep
             <h2>
               {missionIndex + 1}. {report.title}
             </h2>
+            <div className="report-table-wrap">
             <table className="report-table">
               <caption className="visually-hidden">{report.title} 단계별 기록</caption>
               <thead>
@@ -80,6 +81,7 @@ export function LearningReport({ state, mainHeadingRef, onRestart }: LearningRep
                 ))}
               </tbody>
             </table>
+            </div>
             {report.shapes.length > 0 ? (
               <div className="report-shapes">
                 {report.shapes.map((shape) => (

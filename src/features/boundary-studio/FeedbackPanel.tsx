@@ -36,7 +36,10 @@ export function FeedbackPanel({
     .filter((sentence): sentence is string => sentence !== null);
 
   return (
-    <div className="feedback" role="status">
+    <div
+      className={judgment.accepted ? "feedback feedback--success" : "feedback feedback--attention"}
+      role="status"
+    >
       {heading ? <h4 className="feedback__heading">{heading}</h4> : null}
       {judgment.accepted ? (
         <p className="feedback__title feedback__title--ok">잘했어요!</p>

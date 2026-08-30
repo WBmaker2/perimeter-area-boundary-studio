@@ -14,7 +14,6 @@ import {
   getMissionOf,
   getStepProgress,
   maxAttemptsFor,
-  MISSION_COUNT,
   type SessionAction,
   type SessionState,
   type StepProgress,
@@ -26,6 +25,7 @@ import { FeedbackPanel } from "./FeedbackPanel";
 import { FillArea, TraceArea } from "./GridWorkbench";
 import { PredictPanel } from "./PredictPanel";
 import { STEP_LABELS } from "./stepLabels";
+import "./mission.css";
 
 interface MissionScreenProps {
   readonly state: SessionState;
@@ -41,27 +41,31 @@ export function MissionScreen({ state, dispatch, mainHeadingRef }: MissionScreen
 
   return (
     <section aria-labelledby="mission-heading" className="mission">
-      <p className="mission__kicker">
-        미션 {state.missionIndex + 1}/{MISSION_COUNT} · {STEP_LABELS[stepKey]}
-      </p>
-      <h1 id="mission-heading" ref={mainHeadingRef} tabIndex={-1}>
-        {mission.title}
-      </h1>
-      <p className="mission__scene">{mission.scene}</p>
+      <div className="mission__heading">
+        <h1 id="mission-heading" ref={mainHeadingRef} tabIndex={-1}>
+          {mission.title}
+        </h1>
+        <p className="mission__kicker">
+          현재 단계 · {STEP_LABELS[stepKey]}
+        </p>
+        <p className="mission__scene">{mission.scene}</p>
+      </div>
       <p className="mission__guard" role="note">
-        기억할 것: {mission.misconceptionGuard}
+        <strong>기억할 것</strong> · {mission.misconceptionGuard}
       </p>
-      {stepSpec ? (
-        <StepBody
-          key={`${state.missionIndex}:${state.stepIndex}`}
-          state={state}
-          dispatch={dispatch}
-          mission={mission}
-          stepKey={stepKey}
-          stepSpec={stepSpec}
-          progress={progress}
-        />
-      ) : null}
+      <div className="mission__activity">
+        {stepSpec ? (
+          <StepBody
+            key={`${state.missionIndex}:${state.stepIndex}`}
+            state={state}
+            dispatch={dispatch}
+            mission={mission}
+            stepKey={stepKey}
+            stepSpec={stepSpec}
+            progress={progress}
+          />
+        ) : null}
+      </div>
       <div className="mission__nav">
         <ActionButton variant="ghost" onClick={() => dispatch({ type: "BACK" })}>
           뒤로

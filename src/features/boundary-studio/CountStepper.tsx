@@ -14,6 +14,7 @@ export function CountStepper({ id, label, value, onChange, disabled = false }: C
       <label htmlFor={id}>{label}</label>
       <div className="count-stepper__controls">
         <button
+          className="tool-button"
           type="button"
           aria-label={`${label} 하나 줄이기`}
           disabled={disabled || value <= 0}
@@ -22,6 +23,7 @@ export function CountStepper({ id, label, value, onChange, disabled = false }: C
           −
         </button>
         <input
+          className="count-stepper__input"
           id={id}
           type="number"
           inputMode="numeric"
@@ -35,6 +37,7 @@ export function CountStepper({ id, label, value, onChange, disabled = false }: C
           }}
         />
         <button
+          className="tool-button"
           type="button"
           aria-label={`${label} 하나 늘리기`}
           disabled={disabled || value >= 40}

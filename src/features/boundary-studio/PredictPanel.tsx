@@ -1,4 +1,5 @@
 import type { StepSpec } from "../../domain/types";
+import { ActionButton } from "../../components/ActionButton";
 
 interface PredictPanelProps {
   readonly stepSpec: StepSpec;
@@ -29,9 +30,9 @@ export function PredictPanel({ stepSpec, value, onChange, onRecord, recorded }: 
         </div>
       </fieldset>
       <div className="predict-panel__actions">
-        <button type="button" disabled={value === null} onClick={onRecord}>
+        <ActionButton variant="primary" disabled={value === null} onClick={onRecord}>
           예측 기록하기
-        </button>
+        </ActionButton>
         {recorded ? <p role="status">예측을 기록했어요. 결과와 나중에 비교해 보세요.</p> : null}
       </div>
     </div>

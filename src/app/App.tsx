@@ -26,7 +26,7 @@ class ErrorBoundary extends Component<{ children: ReactNode }, { hasError: boole
   render() {
     if (this.state.hasError) {
       return (
-        <main>
+        <main id="main-content">
           <h1 tabIndex={-1}>활동을 다시 불러오지 못했어요.</h1>
           <p>잠시 문제가 생겼어요. 처음부터 다시 시작할 수 있어요.</p>
           <ActionButton variant="primary" onClick={() => this.setState({ hasError: false })}>
@@ -64,18 +64,29 @@ function AppShell({ initialSessionState }: AppShellProps) {
     lastLocationRef.current = location;
     const heading = mainHeadingRef.current;
     if (!heading) return;
-    heading.focus();
-    heading.scrollIntoView?.({ block: "start" });
+    // 고정 헤더에 가려지지 않도록 세로 스크롤만 조정한다. 수평 스크롤은 움직이지 않는다.
+    heading.focus({ preventScroll: true });
+    const headerHeight = document.querySelector<HTMLElement>(".app-header")?.offsetHeight ?? 0;
+    const targetTop = Math.max(
+      0,
+      heading.getBoundingClientRect().top + window.scrollY - headerHeight - 24,
+    );
+    document.documentElement.scrollTop = targetTop;
+    document.body.scrollTop = targetTop;
   }, [state.phase, state.missionIndex, state.stepIndex]);
 
   const stepKey = getCurrentStep(state);
 
   return (
     <div className="app">
+      <a className="skip-link" href="#main-content">
+        본문으로 건너뛰기
+      </a>
       <header className="app-header">
-        <p className="app-header__title" aria-hidden="true">
-          둘레·넓이 경계 설계소
-        </p>
+        <div className="app-header__brand">
+          <span className="app-header__mark" aria-hidden="true" />
+          <p className="app-header__title">둘레·넓이 경계 설계소</p>
+        </div>
         <div className="app-header__tools">
           <AccessibilityToolbar />
           <UpdateHistoryButton />
@@ -90,7 +101,7 @@ function AppShell({ initialSessionState }: AppShellProps) {
         </div>
       </header>
 
-      <main>
+      <main id="main-content">
         {state.phase === "INTRO" ? (
           <EntranceScreen onStart={() => dispatch({ type: "START" })} mainHeadingRef={mainHeadingRef} />
         ) : null}
