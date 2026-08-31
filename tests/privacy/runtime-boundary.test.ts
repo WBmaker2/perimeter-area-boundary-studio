@@ -86,7 +86,7 @@ describe("런타임 개인정보 경계", () => {
     await user.click(screen.getByRole("button", { name: "예측 기록하기" }));
     await user.click(screen.getByRole("button", { name: "다음" }));
 
-    const grid = screen.getByRole("group", { name: "판넬 A 격자" });
+    const grid = screen.getByRole("group", { name: "도형 A 격자" });
     for (const name of ["1열 1행 칸", "2열 1행 칸", "3열 1행 칸", "1열 2행 칸", "2열 2행 칸", "3열 2행 칸"]) {
       await user.click(
         (() => {

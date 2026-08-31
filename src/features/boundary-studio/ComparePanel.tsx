@@ -39,7 +39,7 @@ export function ComparePanel({
       <p className="step-prompt">{prompt}</p>
       <div className="compare-metrics" aria-label="두 도형 핵심 측정값">
         <div className="compare-metric">
-          <h3>판넬 A</h3>
+          <h3>도형 A</h3>
           <dl>
             <div>
               <dt>넓이</dt>
@@ -52,7 +52,7 @@ export function ComparePanel({
           </dl>
         </div>
         <div className="compare-metric">
-          <h3>판넬 B</h3>
+          <h3>도형 B</h3>
           <dl>
             <div>
               <dt>넓이</dt>
@@ -71,8 +71,8 @@ export function ComparePanel({
           <thead>
             <tr>
               <th scope="col">계산</th>
-              <th scope="col">판넬 A</th>
-              <th scope="col">판넬 B</th>
+              <th scope="col">도형 A</th>
+              <th scope="col">도형 B</th>
             </tr>
           </thead>
           <tbody>
@@ -91,8 +91,8 @@ export function ComparePanel({
       </div>
 
       <div className="compare-panel__grids">
-        <CellGrid label="판넬 A 격자" selected={builtA} />
-        <CellGrid label="판넬 B 격자" selected={builtB} />
+        <CellGrid label="도형 A 격자" selected={builtA} />
+        <CellGrid label="도형 B 격자" selected={builtB} />
       </div>
 
       <fieldset>

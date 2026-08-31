@@ -12,28 +12,28 @@ async function gotoStep(page: import("@playwright/test").Page, step: "build" | "
   if (step === "build") return;
 
   // 미션 0(2×3 직사각형)을 올바르게 통과한다.
-  await fillCells(page, "판넬 A 격자", getMissionByIndex(0).starterShapes[0].cells);
+  await fillCells(page, "도형 A 격자", getMissionByIndex(0).starterShapes[0].cells);
   await page.getByRole("button", { name: /넓이·둘레 계산/ }).click();
   await page.getByRole("button", { name: "다음" }).click();
-  await page.getByRole("spinbutton", { name: "판넬 A 바깥 변 수" }).fill("10");
+  await page.getByRole("spinbutton", { name: "도형 A 바깥 변 수" }).fill("10");
   await page.getByRole("button", { name: "둘레 확인" }).click();
   await page.getByRole("button", { name: "다음" }).click();
 
-  // 미션 1: 예측 → 두 판넬 채우기 → 두 둘레 세기 → 비교 단계 도착.
+  // 미션 1: 예측 → 두 도형 채우기 → 두 둘레 세기 → 비교 단계 도착.
   await page.getByRole("radio").first().check();
   await page.getByRole("button", { name: "예측 기록하기" }).click();
   await page.getByRole("button", { name: "다음" }).click();
   const mission = getMissionByIndex(1);
   for (const panel of mission.panels) {
     const starter = mission.starterShapes.find((shape) => shape.id === panel.shapeId);
-    await fillCells(page, `판넬 ${panel.panelKey} 격자`, starter?.cells ?? []);
+    await fillCells(page, `도형 ${panel.panelKey} 격자`, starter?.cells ?? []);
   }
   await page.getByRole("button", { name: /넓이·둘레 계산/ }).click();
   await page.getByRole("button", { name: "다음" }).click();
   for (const panel of mission.panels) {
     const starter = mission.starterShapes.find((shape) => shape.id === panel.shapeId);
     await page
-      .getByRole("spinbutton", { name: `판넬 ${panel.panelKey} 바깥 변 수` })
+      .getByRole("spinbutton", { name: `도형 ${panel.panelKey} 바깥 변 수` })
       .fill(String(calculatePerimeter(starter?.cells ?? [])));
   }
   await page.getByRole("button", { name: "둘레 확인" }).click();
@@ -66,7 +66,7 @@ test.describe("작은 화면(320×568)", () => {
     await page.getByRole("radio").first().check();
     await page.getByRole("button", { name: "예측 기록하기" }).click();
     await page.getByRole("button", { name: "다음" }).click();
-    await expect(page.getByRole("group", { name: "판넬 A 격자" })).toBeVisible();
+    await expect(page.getByRole("group", { name: "도형 A 격자" })).toBeVisible();
     await expectNoHorizontalOverflow(page);
 
     // 핵심 행동 버튼이 첫 화면 안에 보인다.

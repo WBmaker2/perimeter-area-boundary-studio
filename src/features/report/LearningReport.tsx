@@ -18,12 +18,22 @@ export function LearningReport({ state, mainHeadingRef, onRestart }: LearningRep
         설계 기록
       </h1>
       <p>
-        여섯 미션을 모두 마쳤어요. 최초 판단과 사용한 근거, 수정 결과를 미션별로 모아 보여 줘요.
+        여섯 미션을 모두 마쳤어요. 처음 생각한 것과 계산한 값, 근거와 고친 점을 미션별로 모아 보여 줘요.
         점수나 순위는 없어요.
       </p>
       <p role="note">
         새로고침하면 이 기록이 사라져요. 남겨 두고 싶으면 인쇄해 주세요.
       </p>
+
+      <section className="report-next-action" aria-labelledby="report-next-action-heading">
+        <h2 id="report-next-action-heading">오늘의 정리와 다음에 해 볼 일</h2>
+        <p>
+          <strong>오늘의 정리</strong> 넓이는 채운 칸 수예요. 둘레는 바깥 변의 수예요. 안쪽으로 닿은 변은 둘레에 세지 않아요.
+        </p>
+        <p>
+          <strong>다음에 해 볼 일</strong> 종이 격자에 넓이 12칸인 도형 두 개를 그리고, 둘레가 다른지 직접 세어 보세요.
+        </p>
+      </section>
 
       {MISSIONS.map((mission, missionIndex) => {
         const report = buildMissionReport(mission, state.missions[missionIndex]?.steps);

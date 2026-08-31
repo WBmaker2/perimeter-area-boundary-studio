@@ -58,7 +58,7 @@ export function boundaryEdgesOf(cells: readonly GridCell[]): BoundaryEdge[] {
 }
 
 interface CellGridProps {
-  /** 접근 가능한 이름: "판넬 A 격자", "도형 1 격자" 등. */
+  /** 접근 가능한 이름: "도형 A 격자", "도형 1 격자" 등. */
   readonly label: string;
   readonly selected: readonly GridCell[];
   readonly onToggle?: (cell: GridCell) => void;

@@ -7,12 +7,12 @@ async function gotoBuildStep(page: import("@playwright/test").Page) {
   await page.getByRole("radio").first().check();
   await page.getByRole("button", { name: "예측 기록하기" }).click();
   await page.getByRole("button", { name: "다음" }).click();
-  await expect(page.getByRole("group", { name: "판넬 A 격자" })).toBeVisible();
+  await expect(page.getByRole("group", { name: "도형 A 격자" })).toBeVisible();
 }
 
 test("키보드만으로 격자를 탐색하고 칸을 켜고 끈다", async ({ page }) => {
   await gotoBuildStep(page);
-  const grid = page.getByRole("group", { name: "판넬 A 격자" });
+  const grid = page.getByRole("group", { name: "도형 A 격자" });
 
   // 첫 칸으로 Tab 진입(로빙 탭 인덱스)
   await grid.getByRole("button", { name: "1열 1행 칸" }).focus();

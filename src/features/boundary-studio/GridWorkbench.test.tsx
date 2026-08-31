@@ -37,24 +37,24 @@ const RECT_3X2: Array<[number, number]> = [
 describe("격자 작업대 — 칸 채우기", () => {
   it("셀을 누르면 선택되고 채운 칸 수가 실시간으로 표시된다", async () => {
     render(<MissionHarness missionIndex={0} stepIndex={1} />);
-    const user = await selectCells("판넬 A 격자", RECT_3X2);
+    const user = await selectCells("도형 A 격자", RECT_3X2);
     expect(screen.getByText("지금 채운 칸: 6칸")).toBeInTheDocument();
     expect(screen.getByText(/선택한 칸: 1열 1행/)).toBeInTheDocument();
 
     // 같은 셀을 다시 누르면 선택이 해제된다.
-    const grid = screen.getByRole("group", { name: "판넬 A 격자" });
+    const grid = screen.getByRole("group", { name: "도형 A 격자" });
     await user.click(within(grid).getByRole("button", { name: "1열 1행 칸" }));
     expect(screen.getByText("지금 채운 칸: 5칸")).toBeInTheDocument();
   });
 
   it("넓이·둘레 계산으로 올바른 도형을 판정하고 근거를 고르게 한다", async () => {
     render(<MissionHarness missionIndex={0} stepIndex={1} />);
-    await selectCells("판넬 A 격자", RECT_3X2);
+    await selectCells("도형 A 격자", RECT_3X2);
     const user = userEvent.setup();
     await user.click(screen.getByRole("button", { name: /넓이·둘레 계산/ }));
 
     expect(screen.getByText("잘했어요!")).toBeInTheDocument();
-    expect(screen.getByText(/판넬 A의 모양이 묘사와 같아요/)).toBeInTheDocument();
+    expect(screen.getByText(/도형 A의 모양이 묘사와 같아요/)).toBeInTheDocument();
     const evidenceGroup = screen.getByRole("group", { name: "사용한 근거를 모두 골라요" });
     expect(within(evidenceGroup).getAllByRole("checkbox").length).toBeGreaterThanOrEqual(3);
 
@@ -64,19 +64,19 @@ describe("격자 작업대 — 칸 채우기", () => {
 
   it("틀린 도형은 근거와 함께 한 번의 수정 기회를 준다", async () => {
     render(<MissionHarness missionIndex={0} stepIndex={1} />);
-    const user = await selectCells("판넬 A 격자", [
+    const user = await selectCells("도형 A 격자", [
       [0, 0],
       [1, 0],
       [2, 0],
     ]);
     await user.click(screen.getByRole("button", { name: /넓이·둘레 계산/ }));
 
-    expect(screen.getByText(/판넬 A의 모양이 묘사와 달라요/)).toBeInTheDocument();
+    expect(screen.getByText(/도형 A의 모양이 묘사와 달라요/)).toBeInTheDocument();
     expect(screen.getByRole("button", { name: "다음" })).toBeDisabled();
-    expect(screen.getByText(/한 번 더 고쳐 볼 수 있어요/)).toBeInTheDocument();
+    expect(screen.getByText(/한 번 더 고칠 수 있어요/)).toBeInTheDocument();
 
     // 수정(두 번째 시도): 빠진 아랫줄 3칸을 더한다.
-    await selectCells("판넬 A 격자", [
+    await selectCells("도형 A 격자", [
       [0, 1],
       [1, 1],
       [2, 1],
@@ -123,7 +123,7 @@ describe("경계 추적", () => {
     expect(screen.getByText(/1번 변까지 보이는 중/)).toBeInTheDocument();
 
     // 잘못 세면 수정 기회
-    const spin = screen.getByRole("spinbutton", { name: "판넬 A 바깥 변 수" });
+    const spin = screen.getByRole("spinbutton", { name: "도형 A 바깥 변 수" });
     await user.clear(spin);
     await user.type(spin, "12");
     await user.click(screen.getByRole("button", { name: "둘레 확인" }));
@@ -142,7 +142,7 @@ describe("두 도형 비교", () => {
     render(<MissionHarness missionIndex={1} stepIndex={3} />);
     const user = userEvent.setup();
 
-    // 판넬 A(1×6): 넓이 6·둘레 14, 판넬 B(2×3): 넓이 6·둘레 10
+    // 도형 A(1×6): 넓이 6·둘레 14, 도형 B(2×3): 넓이 6·둘레 10
     const table = screen.getByRole("table", { name: "두 도형 계산 비교" });
     expect(within(table).getByText("14개")).toBeInTheDocument();
     expect(within(table).getByText("10개")).toBeInTheDocument();

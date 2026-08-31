@@ -95,6 +95,30 @@ html.a11y-calm-motion *::after {
   color: var(--color-ink);
 }
 
+.report-next-action {
+  margin-top: var(--space-6);
+  padding: var(--space-4) var(--space-5);
+  border: 1px solid var(--color-line-strong);
+  border-top: 4px solid var(--color-accent);
+  border-radius: var(--radius-sm);
+  background: var(--color-accent-soft);
+}
+
+.report-next-action h2 {
+  margin-bottom: var(--space-3);
+  color: var(--color-accent-strong);
+  font-size: clamp(1.2rem, 2.5vw, 1.55rem);
+}
+
+.report-next-action p {
+  max-width: 70ch;
+  margin: 0;
+}
+
+.report-next-action p + p {
+  margin-top: var(--space-3);
+}
+
 .report-section {
   margin-top: var(--space-8);
   padding-top: var(--space-5);

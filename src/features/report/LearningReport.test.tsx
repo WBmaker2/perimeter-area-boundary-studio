@@ -64,7 +64,9 @@ describe("설계 기록 화면", () => {
     render(<LearningReport state={state} mainHeadingRef={ref} onRestart={() => {}} />);
 
     expect(screen.getByRole("heading", { level: 1, name: "설계 기록" })).toBeInTheDocument();
-    expect(screen.getAllByRole("heading", { level: 2 })).toHaveLength(6);
+    expect(screen.getByRole("heading", { level: 2, name: "오늘의 정리와 다음에 해 볼 일" })).toBeInTheDocument();
+    expect(screen.getAllByRole("heading", { level: 2 })).toHaveLength(7);
+    expect(screen.getByText(/종이 격자에 넓이 12칸인 도형 두 개/)).toBeInTheDocument();
     expect(screen.getAllByText(/넓이 6칸/).length).toBeGreaterThan(0);
     expect(screen.getAllByText(/둘레 10개/).length).toBeGreaterThan(0);
     expect(screen.getAllByText(/옳은 근거/).length).toBeGreaterThan(0);

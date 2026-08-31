@@ -75,7 +75,7 @@ export function buildMissionReport(
       for (const panel of mission.panels) {
         const cells = response.panels[panel.panelKey] ?? [];
         const metrics = getMetrics(cells);
-        const label = `판넬 ${panel.panelKey}`;
+        const label = `도형 ${panel.panelKey}`;
         shapes.push({
           label,
           coordinates: coordinatesOf(cells),
@@ -88,7 +88,7 @@ export function buildMissionReport(
     if (response?.kind === "trace") {
       for (const panel of mission.panels) {
         summary.push(
-          `판넬 ${panel.panelKey} 내가 센 바깥 변 수: ${response.panels[panel.panelKey] ?? "?"}개`,
+          `도형 ${panel.panelKey} 내가 센 바깥 변 수: ${response.panels[panel.panelKey] ?? "?"}개`,
         );
       }
     }

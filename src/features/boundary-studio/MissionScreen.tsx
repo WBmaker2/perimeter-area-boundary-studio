@@ -135,7 +135,7 @@ function StepBody({ state, dispatch, mission, stepKey, stepSpec, progress }: Ste
     stepKey === "BUILD" || stepKey === "TRACE"
       ? mission.panels.map((panel) => ({
           key: panel.panelKey,
-          label: `판넬 ${panel.panelKey}`,
+          label: `도형 ${panel.panelKey}`,
           instruction: panel.instruction,
         }))
       : mission.designSlots.map((slot) => ({
@@ -329,5 +329,5 @@ function StepBody({ state, dispatch, mission, stepKey, stepSpec, progress }: Ste
 
 function attemptsNote(attempts: number, maxAttempts: number) {
   if (attempts === 0 || attempts >= maxAttempts) return null;
-  return <p className="attempts-note">수정 기회를 한 번 사용했어요. 마지막 결과가 기록돼요.</p>;
+  return <p className="attempts-note">한 번 더 고칠 수 있어요. 고친 뒤 다시 확인해 보세요.</p>;
 }

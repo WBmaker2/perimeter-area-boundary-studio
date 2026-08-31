@@ -134,7 +134,7 @@ const RAW_MISSIONS: MissionContent[] = [
       },
       {
         step: "BUILD",
-        prompt: "두 판넬에서 도형을 각각 만들고 넓이·둘레 계산을 누르세요.",
+        prompt: "두 도형을 각각 만들고 넓이·둘레 계산을 누르세요.",
         evidence: {
           options: [
             { id: "ev02b1", label: "두 도형 모두 채운 칸이 6칸으로 같아요" },
@@ -164,7 +164,7 @@ const RAW_MISSIONS: MissionContent[] = [
           options: [
             { id: "ev02c1", label: "계산한 넓이끼리, 둘레끼리 각각 비교했어요" },
             { id: "ev02c2", label: "모양이 다르니 넓이도 다르다고 정했어요" },
-            { id: "ev02c3", label: "채운 칸 수가 같으면 넓이가 같다는 점을 근거로 고했어요" },
+            { id: "ev02c3", label: "채운 칸 수가 같으면 넓이가 같다는 점을 근거로 골랐어요" },
           ],
           soundIds: ["ev02c1", "ev02c3"],
         },
@@ -206,7 +206,7 @@ const RAW_MISSIONS: MissionContent[] = [
       },
       {
         step: "BUILD",
-        prompt: "두 판넬에서 도형을 각각 만들고 넓이·둘레 계산을 누르세요.",
+        prompt: "두 도형을 각각 만들고 넓이·둘레 계산을 누르세요.",
         evidence: {
           options: [
             { id: "ev03b1", label: "바깥 변이 12개로 같은 두 도형을 나란히 만들었어요" },
@@ -236,7 +236,7 @@ const RAW_MISSIONS: MissionContent[] = [
           options: [
             { id: "ev03c1", label: "둘레끼리, 넓이끼리 각각 비교했어요" },
             { id: "ev03c2", label: "둘레가 같으니 넓이도 같다고 정했어요" },
-            { id: "ev03c3", label: "채운 칸 수 5와 8을 근거로 넓이가 다르다고 고했어요" },
+            { id: "ev03c3", label: "채운 칸 수 5와 8을 근거로 넓이가 다르다고 골랐어요" },
           ],
           soundIds: ["ev03c1", "ev03c3"],
         },

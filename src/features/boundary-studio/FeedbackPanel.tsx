@@ -45,7 +45,7 @@ export function FeedbackPanel({
         <p className="feedback__title feedback__title--ok">잘했어요!</p>
       ) : canRevise ? (
         <p className="feedback__title feedback__title--warn">
-          아직 조건과 달라요. 한 번 더 고쳐 볼 수 있어요.
+          아직 조건과 달라요. 아래 단서를 보고 고쳐 보세요.
         </p>
       ) : (
         <p className="feedback__title">기록했어요. 근거를 확인하고 다음으로 넘어가요.</p>

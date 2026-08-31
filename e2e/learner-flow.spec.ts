@@ -48,7 +48,7 @@ async function runMission(page: Page, missionIndex: number) {
     if (step.step === "BUILD") {
       for (const panel of mission.panels) {
         const starter = mission.starterShapes.find((shape) => shape.id === panel.shapeId);
-        await fillCells(page, `판넬 ${panel.panelKey} 격자`, starter?.cells ?? []);
+        await fillCells(page, `도형 ${panel.panelKey} 격자`, starter?.cells ?? []);
       }
       await page.getByRole("button", { name: /넓이·둘레 계산/ }).click();
       await expect(page.getByText("잘했어요!")).toBeVisible();
@@ -60,7 +60,7 @@ async function runMission(page: Page, missionIndex: number) {
         const starter = mission.starterShapes.find((shape) => shape.id === panel.shapeId);
         const perimeter = calculatePerimeter(starter?.cells ?? []);
         await page
-          .getByRole("spinbutton", { name: `판넬 ${panel.panelKey} 바깥 변 수` })
+          .getByRole("spinbutton", { name: `도형 ${panel.panelKey} 바깥 변 수` })
           .fill(String(perimeter));
       }
       await page.getByRole("button", { name: "둘레 확인" }).click();
@@ -101,6 +101,8 @@ test("여섯 미션을 처음부터 끝까지 완주하고 설계 기록에 도�
     await runMission(page, missionIndex);
   }
   await expect(page.getByRole("heading", { level: 1, name: "설계 기록" })).toBeVisible();
+  await expect(page.getByRole("heading", { level: 2, name: "오늘의 정리와 다음에 해 볼 일" })).toBeVisible();
+  await expect(page.getByText(/종이 격자에 넓이 12칸인 도형 두 개/)).toBeVisible();
   await expect(page.getByRole("button", { name: "인쇄하기" })).toBeEnabled();
   await expect(page.getByText(/점수나 순위는 없어요/)).toBeVisible();
 
@@ -117,13 +119,13 @@ test("오답은 근거와 함께 한 번의 수정 기회를 제공한다", asyn
   await proceed(page);
 
   // 틀린 모양: 한 줄만 채운다.
-  await fillCells(page, "판넬 A 격자", getMissionByIndex(0).starterShapes[0].cells.slice(0, 3));
+  await fillCells(page, "도형 A 격자", getMissionByIndex(0).starterShapes[0].cells.slice(0, 3));
   await page.getByRole("button", { name: /넓이·둘레 계산/ }).click();
-  await expect(page.getByText(/판넬 A의 모양이 묘사와 달라요/)).toBeVisible();
+  await expect(page.getByText(/도형 A의 모양이 묘사와 달라요/)).toBeVisible();
   await expect(page.getByRole("button", { name: "다음" })).toBeDisabled();
 
   // 수정: 나머지 3칸을 더한다.
-  await fillCells(page, "판넬 A 격자", getMissionByIndex(0).starterShapes[0].cells.slice(3));
+  await fillCells(page, "도형 A 격자", getMissionByIndex(0).starterShapes[0].cells.slice(3));
   await page.getByRole("button", { name: /넓이·둘레 계산/ }).click();
   await expect(page.getByText("잘했어요!")).toBeVisible();
   await expect(page.getByRole("button", { name: "다음" })).toBeEnabled();
