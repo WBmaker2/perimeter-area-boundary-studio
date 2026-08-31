@@ -79,9 +79,18 @@ P0 0개, 해결되지 않은 P1 0개.
 - `npm run test:run`: 148 passed.
 - `npm run lint`, `npm run typecheck`, `npm run check:lines`, `npm run build`, `git diff --check`: 통과.
 
+## 릴리스 증거
+
+- 커밋: `f521eda0d101ad0678794bc846ab4e6a83e053ea`
+- 푸시: `main` 브랜치에 `origin`으로 반영 완료.
+- CI: [성공한 CI 실행](https://github.com/WBmaker2/perimeter-area-boundary-studio/actions/runs/33369572771)
+- GitHub Pages: [성공한 Pages 배포](https://github.com/WBmaker2/perimeter-area-boundary-studio/actions/runs/33369572810)
+- 공개 결과: [https://wbmaker2.github.io/perimeter-area-boundary-studio/](https://wbmaker2.github.io/perimeter-area-boundary-studio/)
+- 공개 확인: HTTP 200, 제목 `둘레·넓이 경계 설계소`, JS/CSS 자산 HTTP 200, `활동 시작하기 → 예측 기록하기 → 다음 → 칸 채우기` 경로와 `도형 A`가 실제 화면에서 확인되었다.
+
 ## 범위 밖·후속
 
 - VoiceOver 검증은 프로젝트 규칙에 따라 실행하지 않았다.
 - 실제 학생·교사 사용성 연구는 실행하지 않았으므로 패널 결과를 사용자 연구로 해석하지 않는다.
-- 이번 요청은 점검·개선 범위라 커밋·푸시·배포는 수행하지 않았다. 공개 Pages는 이전 배포 상태이며, 배포는 별도 릴리스 게이트에서 진행한다.
+- 이번 UX 개선분은 커밋·푸시·배포까지 완료했다. 실제 학생·교사 사용성 연구와 교사 수동 확인은 후속으로 남아 있다.
 - 다음 권장 행동: 위 로컬 HVC 링크에서 교사가 375px 모바일과 1280px 데스크톱으로 완주 카드와 종이 격자 후속 활동을 직접 확인한다.
