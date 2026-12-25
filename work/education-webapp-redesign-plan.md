@@ -23,17 +23,17 @@
 
 | 역할 | 상태 | 실제 경로/근거 |
 |---|---|---|
-| 상위 오케스트레이션 | loaded | `/Users/kimhongnyeon/.codex/skills/education-webapp-redesign/SKILL.md` |
-| `$impeccable` | available, loaded | `/Users/kimhongnyeon/.codex/skills/impeccable/SKILL.md` (동일 SHA의 `/Users/kimhongnyeon/.agents/skills/impeccable/SKILL.md`도 확인) |
-| `$ui-ux-pro-max` | available by Stage 0, loaded | `/Users/kimhongnyeon/.codex/skills/ui-ux-pro-max/SKILL.md`; `scripts/search.py`로 디자인 시스템·UX·React 검색 실행 |
-| `$redesign-existing-projects` | available, loaded | `/Users/kimhongnyeon/.codex/skills/redesign-existing-projects/SKILL.md` |
-| `$imagegen` | Codex-provided, loaded | `/Users/kimhongnyeon/.codex/skills/imagegen/SKILL.md`; 라이브 생성은 `OPENAI_API_KEY`가 없어 이번 실행에서 보류 |
-| 자산 안전 규칙 | loaded | `/Users/kimhongnyeon/.codex/skills/education-webapp-redesign/references/asset-safety.md` |
-| Stage 0 운영 규칙 | loaded + check 통과 | `/Users/kimhongnyeon/.codex/skills/education-webapp-redesign/references/stage-0.md`, `work/education-webapp-redesign-stage0-report.md` |
+| 상위 오케스트레이션 | loaded | `~/.codex/skills/education-webapp-redesign/SKILL.md` |
+| `$impeccable` | available, loaded | `~/.codex/skills/impeccable/SKILL.md` (동일 SHA의 `~/.agents/skills/impeccable/SKILL.md`도 확인) |
+| `$ui-ux-pro-max` | available by Stage 0, loaded | `~/.codex/skills/ui-ux-pro-max/SKILL.md`; `scripts/search.py`로 디자인 시스템·UX·React 검색 실행 |
+| `$redesign-existing-projects` | available, loaded | `~/.codex/skills/redesign-existing-projects/SKILL.md` |
+| `$imagegen` | Codex-provided, loaded | `~/.codex/skills/imagegen/SKILL.md`; 라이브 생성은 `OPENAI_API_KEY`가 없어 이번 실행에서 보류 |
+| 자산 안전 규칙 | loaded | `~/.codex/skills/education-webapp-redesign/references/asset-safety.md` |
+| Stage 0 운영 규칙 | loaded + check 통과 | `~/.codex/skills/education-webapp-redesign/references/stage-0.md`, `work/education-webapp-redesign-stage0-report.md` |
 
 필수 스킬 문서가 파일 시스템에만 있고 런타임 목록에 보이는지 혼동하지 않는다. 이번 실행에서는 Stage 0의 고정 경로 점검과 실제 파일 로드, `ui-ux-pro-max` 검색 명령 결과를 함께 근거로 사용한다. 누락된 역할을 임의로 대신했다고 보고하지 않는다.
 
-추가로 브라우저 확인에 사용할 `$playwright` 규칙도 읽었다: `/Users/kimhongnyeon/.codex/skills/playwright/SKILL.md`. VoiceOver 구현·검증은 기존 프로젝트 경계대로 제외한다.
+추가로 브라우저 확인에 사용할 `$playwright` 규칙도 읽었다: `~/.codex/skills/playwright/SKILL.md`. VoiceOver 구현·검증은 기존 프로젝트 경계대로 제외한다.
 
 ## 2. 현재 상태와 학습자 흐름
 
@@ -150,7 +150,7 @@ npm run build
 npm run test:e2e
 npm run verify
 git diff --check
-node /Users/kimhongnyeon/.codex/skills/impeccable/scripts/detect.mjs --json <변경된 UI 대상>
+node ~/.codex/skills/impeccable/scripts/detect.mjs --json <변경된 UI 대상>
 ```
 
 초기 기준선은 lint/typecheck/check:lines/build/unit/a11y가 통과했으며, 당시 CLI Playwright는 macOS Chromium `MachPortRendezvous ... Permission denied`로 브라우저 실행 자체가 실패했다. 최종 실행에서는 MCP 브라우저로 화면을 확인했고, 공식 `npm run test:e2e`는 다른 프로젝트가 4173 포트를 점유해 서버 시작 전에 중단되었다. 두 경우 모두 앱 실패와 브라우저 환경 실패를 분리 보고하며, 공식 E2E는 포트가 비어 있는 CI/승인된 브라우저 세션에서 재실행한다.
